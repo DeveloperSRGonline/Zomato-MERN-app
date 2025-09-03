@@ -64,7 +64,6 @@ form.auth-form {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  width: 100%;
 }
 
 .field-group label {
@@ -86,7 +85,7 @@ form.auth-form {
   color: var(--color-text);
   transition: border-color var(--transition-base),
     background var(--transition-base), box-shadow var(--transition-base);
-  min-width: 0; /* Ensures the input can shrink inside a flex parent */
+  min-width: 0; /* allow shrinking inside flex parent */
 }
 
 .field-group input:focus-visible {
@@ -99,7 +98,6 @@ form.auth-form {
   display: flex;
   gap: var(--space-4);
 }
-
 .two-col .field-group {
   flex: 1 1 0;
   min-width: 0;
