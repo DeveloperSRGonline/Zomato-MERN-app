@@ -1,14 +1,23 @@
-const express = require('express')
-const { registerUser } = require('../controllers/auth.controller')
+const express = require("express");
+const {
+  registerUser,
+  loginUser,
+  logoutUser,
+  registerFoodPartner,
+  loginFoodPartner,
+  logoutFoodPartner,
+} = require("../controllers/auth.controller");
 
+const router = express.Router();
 
+// user auth routes
+router.post("/user/register", registerUser);
+router.post("/user/login", loginUser);
+router.get("/user/logout", logoutUser);
 
-const router = express.Router()
-
-router.post('/user/register',registerUser)
-// router.post('/user/login',loginUser)
-// router.post('/user/logout',logoutUser)
-
-
+// food partner auth routes
+router.post("/food-partner/register", registerFoodPartner);
+router.post("/food-partner/login", loginFoodPartner);
+router.get("/food-partner/logout", logoutFoodPartner);
 
 module.exports = router;

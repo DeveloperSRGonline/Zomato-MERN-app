@@ -1,8 +1,8 @@
 const mongoose = require('mongoose')
 
 
-function coonnectToDB (){
-    mongoose.connect('mongodb+srv://shivamgarade05:gxOs7cWEjedr0Qli@cluster0.dhc1lej.mongodb.net/zomato')
+function coonectToDB (){
+    mongoose.connect(process.env.MONGO_URI)
     .then(()=>{
         console.log('Connecte to DB');
     })
@@ -11,4 +11,4 @@ function coonnectToDB (){
     })
 }
 
-module.exports = coonnectToDB;
+module.exports = coonectToDB;
