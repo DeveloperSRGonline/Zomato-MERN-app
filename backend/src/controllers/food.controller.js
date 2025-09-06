@@ -1,7 +1,9 @@
 // foodModel requiring 
-const { get } = require('mongoose')
-const foodModel = require('../models/food.model')
 const storageService = require('../services/Storage.service')
+const foodModel = require('../models/food.model')
+const likeModel = require('../models/likes.model')
+const saveModel = require('../models/save.model')
+
 const {v4:uuid} = require('uuid')
 
 // create food controller
@@ -32,4 +34,97 @@ async function getFoodItems(req, res) {
     })
 }
 
-module.exports = {createFood,getFoodItems}
+// food like controller
+async function likeFood(req, res) {
+    const { foodId } = req.body;
+    const user = req.user;
+
+
+    const isAlreadyLiked = await likeModel.findOne({
+        user: user,
+        food: foodId
+    })
+
+    if (isAlreadyLiked) {
+        await likeModel.deleteOne({
+            user: user._id,
+            food: foodId
+        })
+
+        await foodModel.findByIdAndUpdate(foodId, {
+            $inc: { likeCount: -1 }
+        })
+
+        return res.status(200).json({
+            message: "Food unliked successfully"
+        })
+    }
+
+    const like = await likeModel.create({
+        user: user,
+        food: foodId
+    })
+
+    await foodModel.findByIdAndUpdate(foodId, {
+        $inc: { likeCount: 1 }
+    })
+
+    res.status(201).json({
+        message: "Food liked successfully",
+        like
+    })
+
+}
+
+// food save controller
+async function saveFood(req,res){
+    const { foodId } = req.body;
+    const  user = req.user;
+
+    const isAlreadySaved = await saveModel.findOne({
+        user:user._id,
+        food:foodId
+    })
+
+    if(isAlreadySaved){
+        await saveModel.deleteOne({
+            users:user._id,
+            food:foodId
+        })
+
+        return res.status(200).json({
+            message:"Food unsaved successfully",
+            save:false
+        })
+    }
+
+    const newSave = await saveModel.create({
+        user:user._id,
+        food:foodId
+    })
+
+    res.status(200).json({
+        message:"Food saved successfully",
+        save:true
+    })
+}
+
+
+async function getSavedFoods(req,res){
+    const user = req.user;
+
+    const savedFoods = await saveModel.find({user:user._id}).populate('food')
+
+    if(!savedFoods || savedFoods.length === 0){
+        return res.status(404).json({
+            message:"No saved foods found"
+        })
+    }
+
+    res.status(200).json({
+        message:"Saved foods fetched successfully",
+        savedFoods
+    })
+}
+
+module.exports = {createFood,getFoodItems,likeFood,saveFood,getSavedFoods}
