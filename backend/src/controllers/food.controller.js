@@ -24,12 +24,12 @@ async function createFood(req,res){
 }
 
 // get all the foods video using this controller
-async function getFoods(req,res){
-    const foodItem = await foodModel.find({})
+async function getFoodItems(req, res) {
+    const foodItems = await foodModel.find({})
     res.status(200).json({
-        message:"food fetched successfully",
-        food:foodItem
+        message: "Food items fetched successfully",
+        foodItems
     })
 }
 
-module.exports = {createFood,getFoods}
+module.exports = {createFood,getFoodItems}

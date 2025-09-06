@@ -34,7 +34,7 @@ async function registerUser(req, res) {
     message: "User registered successfully",
     user: {
       _id: newUser._id,
-      fullname: newUser.fullName,
+      fullName: newUser.fullName,
       email: newUser.email,
     },
   });
@@ -85,7 +85,7 @@ async function logoutUser(req, res) {
 // foodPartner register controller
 async function registerFoodPartner(req, res) {
   // extracting all the details from req.body
-  const { name, email, password } = req.body;
+  const {profilePic, businessName, email, password,phone,address,contactName } = req.body;
 
   // checking that foodpartner is already exist with same email or not
   const isAccountAlreadyExist = await foodPartnerModel.findOne({ email });
@@ -102,10 +102,16 @@ async function registerFoodPartner(req, res) {
 
   // creating foodpartner and saving in mongodb
   const foodPartner = await foodPartnerModel.create({
-    name,
+    profilePic,
+    businessName,
     email,
     password: hashedPassword,
+    phone,
+    address,
+    contactName
   });
+
+  
 
   // now se generate token for the foodpartner with the same id of foodpartner we created just now
   const generatedToken = jwt.sign(
@@ -122,7 +128,9 @@ async function registerFoodPartner(req, res) {
     foodPartner:{
         _id:foodPartner._id,
         name:foodPartner.name,
-        email:foodPartner.email
+        email:foodPartner.email,
+        address:foodPartner.address,
+        
     }
   });
 }
@@ -152,10 +160,19 @@ async function loginFoodPartner(req, res) {
     process.env.JWT_SECRET
   );
 
-  res.cookie("token", generatedToken);
+  res.cookie("token", generatedToken,{
+    httpOnly:true,
+    secure:true,
+    sameSite:"none"
+  });
 
   res.status(200).json({
     message: "Foodpartner logged in successfully",
+    email: foodPartner.email,
+    businessName: foodPartner.businessName,
+    phone: foodPartner.phone,
+    address: foodPartner.address,
+    contactName: foodPartner.contactName,
   });
 }
 

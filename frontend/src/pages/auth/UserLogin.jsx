@@ -9,8 +9,11 @@ const UserLogin = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    // extracting user details from the form
     const email = e.target.email.value;
     const password = e.target.password.value;
+
+    // user data sending to database
 
     const response = await axios.post(
       "http://localhost:3000/api/auth/user/login",
@@ -23,8 +26,8 @@ const UserLogin = () => {
 
     console.log(response.data);
 
-    navigate("/"); // Redirect to home after login
-  };
+    navigate("/");
+  }
 
   return (
     <div className="auth-page-wrapper">

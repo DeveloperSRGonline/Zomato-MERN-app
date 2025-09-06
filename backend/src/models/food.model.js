@@ -1,26 +1,31 @@
-const mongoose = require('mongoose')
+const mongoose = require("mongoose");
 
-// foodSchema creating 
 const foodSchema = new mongoose.Schema({
-    name:{
-        type:String,
-        required:true,
-    },
-    video:{
-        type:String,
-        required:true,
-    },
-    description:{
-        type:String,
-    },
-    foodPartner:{
-        type:mongoose.Schema.Types.ObjectId,
-        ref:'foodPartner',
-    }
-})
+  name: {
+    type: String,
+    required: true,
+  },
+  video: {
+    type: String,
+    required: true,
+  },
+  description: {
+    type: String,
+  },
+  foodPartner: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "foodpartner",
+  },
+  likeCount: {
+    type: Number,
+    default: 0,
+  },
+  savesCount: {
+    type: Number,
+    default: 0,
+  },
+});
 
-
-// foodmodel creating
-const foodModel = mongoose.model('food',foodSchema)
+const foodModel = mongoose.model("food", foodSchema);
 
 module.exports = foodModel;

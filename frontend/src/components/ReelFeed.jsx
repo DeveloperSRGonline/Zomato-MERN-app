@@ -22,11 +22,13 @@ const ReelFeed = ({
           const video = entry.target;
           if (!(video instanceof HTMLVideoElement)) return;
           if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+             video.currentTime = 0;
             video.play().catch(() => {
               /* ignore autoplay errors */
             });
           } else {
             video.pause();
+             video.currentTime = 0;
           }
         });
       },

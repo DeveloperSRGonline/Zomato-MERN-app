@@ -10,9 +10,6 @@ const Home = () => {
     useEffect(() => {
         axios.get("http://localhost:3000/api/food", { withCredentials: true })
             .then(response => {
-
-                console.log(response.data);
-
                 setVideos(response.data.foodItems)
             })
             .catch(() => { /* noop: optionally handle error */ })

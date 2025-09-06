@@ -9,7 +9,7 @@ const upload = multer({
 const { authFoodPartner, authUser } = require("../middlewares/auth.middlewares");
 
 // food controller
-const { createFood, getFoods } = require("../controllers/food.controller");
+const { createFood, getFoodItems } = require("../controllers/food.controller");
 
 // express se router nikal lenge
 const router = express.Router();
@@ -17,6 +17,6 @@ const router = express.Router();
 // food related route
 router.post("/", authFoodPartner, upload.single("video"), createFood);
 
-router.get('/',authUser,getFoods)
+router.get('/',authUser,getFoodItems)
 
 module.exports = router;

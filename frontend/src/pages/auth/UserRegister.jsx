@@ -1,36 +1,41 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import '../../styles/auth-shared.css';
-import axios from 'axios';
+import axios from 'axios'
 import { useNavigate } from 'react-router-dom';
+
 
 const UserRegister = () => {
 
     const navigate = useNavigate();
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
 
-        const firstName = e.target.firstName.value;
+    const handleSubmit = async (e) => {
+        e.preventDefault(e)
+
+        // extracting firstname form the form
+        const firstName = e.target.firstName.value 
+
+        // extracting lastname from the form
         const lastName = e.target.lastName.value;
+        
+        // extracting email from the form
         const email = e.target.email.value;
+
+        // extracting password from the form
         const password = e.target.password.value;
 
-
-        const response = await axios.post("http://localhost:3000/api/auth/user/register", {
-            fullName: firstName + " " + lastName,
+        const response = await axios.post("http://localhost:3000/api/auth/user/register",{
+            fullName:`${firstName} ${lastName}`,
             email,
             password
-        },
-        {
-            withCredentials: true
+        },{
+            withCredentials:true
         })
 
-        console.log(response.data);
-
-        navigate("/")
-
-    };
+        navigate('/')
+        
+    }
 
     return (
         <div className="auth-page-wrapper">

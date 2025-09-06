@@ -3,9 +3,25 @@ const mongoose = require('mongoose');
 
 // creating schema for foodpartner
 const foodpartnerSchema = new mongoose.Schema({
-    name:{
+    profilePic:{
         type:String,
         required:true,
+    },
+    businessName:{
+        type:String,
+        required:true,
+    },
+    contactName:{
+        type:String,
+        required:true
+    },
+    phone:{
+        type:String,
+        required:true
+    },
+    address:{
+        type:String,
+        required:true
     },
     email:{
         type:String,
